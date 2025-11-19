@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agreology | Smart Pump System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #00C9FF 0%, #92FE9D 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --dark-glass: rgba(15, 23, 42, 0.9);
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        body.lang-en {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .blob {
+            position: absolute;
+            filter: blur(50px);
+            z-index: 0;
+            opacity: 0.6;
+        }
+        /* Smooth transitions for language switch */
+        * {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 transition-colors duration-300">
+
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-white/80 backdrop-blur-md shadow-sm"></div>
+        <div class="container mx-auto px-6 py-4 relative flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-leaf text-green-500 text-2xl"></i>
+                <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-green-500">Agreology</span>
+            </div>
+            
+            <button onclick="toggleLanguage()" class="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-full hover:bg-slate-200 transition shadow-sm border border-slate-200">
+                <i class="fas fa-globe text-blue-600"></i>
+                <span id="langBtnText" class="font-bold text-sm">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero-bg relative min-h-screen flex items-center justify-center pt-20">
+        <div class="absolute inset-0 bg-slate-900/60"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center text-white">
+            <div class="inline-block mb-6 px-6 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 animate-pulse">
+                <span data-key="hero_badge">Agreology 2025 Solutions</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight" data-key="hero_title">
+                مستقبل الري الذكي <br> <span class="text-green-400">بأمان وموثوقية</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-slate-200 mb-10 max-w-3xl mx-auto font-light" data-key="hero_desc">
+                نظام متكامل يربط المحطات بكلمات مرور مشفرة (OTP)، مدعوم بحساسات IoT وتحليل Machine Learning لاتخاذ القرارات المثالية.
+            </p>
+
+            <a href="#demo" class="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-gradient-to-r from-blue-600 to-green-500 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 shadow-lg hover:shadow-blue-500/50">
+                <span data-key="cta_btn">ابدأ التجربة الحية</span>
+                <i class="fas fa-arrow-down mx-2 group-hover:translate-y-1 transition-transform"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-slate-50 relative overflow-hidden">
+        <div class="blob bg-blue-300 w-64 h-64 rounded-full top-0 -right-20 mix-blend-multiply"></div>
+        <div class="blob bg-green-300 w-64 h-64 rounded-full bottom-0 -left-20 mix-blend-multiply"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4" data-key="features_title">كيف يعمل نظام Agreology؟</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-green-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="glass-card p-8 rounded-3xl text-center">
+                    <div class="w-16 h-16 mx-auto bg-red-50 rounded-2xl flex items-center justify-center mb-6 transform rotate-3 hover:rotate-0 transition">
+                        <i class="fas fa-fingerprint text-3xl text-red-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800" data-key="feat_1_title">الأمان والمصادقة</h3>
+                    <p class="text-slate-500 leading-relaxed" data-key="feat_1_desc">
+                        نظام حماية مزدوج. لكل محطة كلمة سر، ولا يتم التشغيل إلا بـ OTP متغير يُرسل للمسؤول فقط.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center">
+                    <div class="w-16 h-16 mx-auto bg-blue-50 rounded-2xl flex items-center justify-center mb-6 transform -rotate-3 hover:rotate-0 transition">
+                        <i class="fas fa-wifi text-3xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800" data-key="feat_2_title">حساسات ومضخات</h3>
+                    <p class="text-slate-500 leading-relaxed" data-key="feat_2_desc">
+                        قراءة لحظية من الحساسات (رطوبة، حرارة) وإرسالها للوحة التحكم للتحكم المباشر بالمضخات.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center">
+                    <div class="w-16 h-16 mx-auto bg-purple-50 rounded-2xl flex items-center justify-center mb-6 transform rotate-3 hover:rotate-0 transition">
+                        <i class="fas fa-brain text-3xl text-purple-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800" data-key="feat_3_title">الذكاء الاصطناعي</h3>
+                    <p class="text-slate-500 leading-relaxed" data-key="feat_3_desc">
+                        موديل (Machine Learning) يحلل البيانات ليتنبأ بالاحتياجات المائية ويقدم توصيات ذكية.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl text-center">
+                    <div class="w-16 h-16 mx-auto bg-green-50 rounded-2xl flex items-center justify-center mb-6 transform -rotate-3 hover:rotate-0 transition">
+                        <i class="fas fa-laptop-code text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800" data-key="feat_4_title">لوحة التحكم</h3>
+                    <p class="text-slate-500 leading-relaxed" data-key="feat_4_desc">
+                        واجهة ويب تفاعلية تعرض البيانات، التوصيات، وتسمح بالتحكم عن بعد برابط آمن.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="demo" class="py-24 bg-slate-900 text-white relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-2" data-key="demo_title">محاكاة النظام الحية</h2>
+                    <p class="text-slate-400" data-key="demo_subtitle">جرب طبقة الأمان ولوحة البيانات التفاعلية</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs border border-green-500/30 font-mono animate-pulse">System Online</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-3xl shadow-2xl border border-slate-700 overflow-hidden flex flex-col lg:flex-row h-auto lg:h-[600px]">
+                
+                <div class="lg:w-1/3 bg-slate-900/50 p-8 border-b lg:border-b-0 lg:border-r border-slate-700/50 backdrop-blur-sm flex flex-col justify-center">
+                    <div class="mb-8 text-center">
+                        <i class="fas fa-shield-alt text-4xl text-blue-500 mb-4"></i>
+                        <h3 class="text-xl font-bold" data-key="login_title">الوصول للمحطة</h3>
+                    </div>
+
+                    <form id="controlForm" onsubmit="event.preventDefault();" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-2 uppercase tracking-wider" data-key="label_station">Select Station</label>
+                            <select class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                                <option>Station A - Delta</option>
+                                <option>Station B - Toshka</option>
+                                <option>Station C - Sinai</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-2 uppercase tracking-wider" data-key="label_pass">Password</label>
+                            <input type="password" value="12345678" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        </div>
+
+                        <div id="otpArea" class="hidden bg-blue-900/20 border border-blue-500/30 p-4 rounded-lg">
+                            <label class="block text-xs text-blue-400 mb-2 uppercase tracking-wider" data-key="label_otp">Enter OTP</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="otpInput" placeholder="XXXX" class="w-2/3 bg-slate-900 border border-blue-500 rounded-lg p-2 text-center tracking-[0.5em] font-mono text-lg">
+                                <button onclick="verifyOTP()" class="w-1/3 bg-blue-600 hover:bg-blue-700 rounded-lg font-bold transition text-sm" data-key="btn_verify">Verify</button>
+                            </div>
+                            <div class="mt-2 text-center">
+                                <span class="text-xs text-slate-500" data-key="msg_simulation">Simulation Code:</span>
+                                <span id="demoCode" class="text-yellow-400 font-mono font-bold text-lg ml-2"></span>
+                            </div>
+                        </div>
+
+                        <button id="otpBtn" onclick="generateOTP()" class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold py-3 rounded-lg shadow-lg shadow-blue-600/20 transition transform hover:scale-[1.02]">
+                            <span data-key="btn_request">طلب كود الدخول (OTP)</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:w-2/3 relative bg-slate-800">
+                    
+                    <div id="lockScreen" class="absolute inset-0 z-20 bg-slate-800/90 backdrop-blur flex flex-col items-center justify-center transition-opacity duration-700">
+                        <div class="w-24 h-24 rounded-full bg-slate-700 flex items-center justify-center mb-4 shadow-inner">
+                            <i class="fas fa-lock text-4xl text-slate-500"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-400" data-key="msg_locked">النظام مغلق</h3>
+                        <p class="text-slate-500 text-sm mt-2" data-key="msg_locked_sub">يرجى المصادقة لعرض البيانات الحية</p>
+                    </div>
+
+                    <div id="dashContent" class="p-8 h-full overflow-y-auto opacity-0 transition-opacity duration-1000">
+                        
+                        <div class="flex justify-between items-end mb-8 border-b border-slate-700 pb-4">
+                            <div>
+                                <h2 class="text-2xl font-bold text-white" data-key="dash_header">لوحة المراقبة الحية</h2>
+                                <p class="text-slate-400 text-sm" data-key="dash_sub">Station A - Delta Sector</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-slate-500 uppercase">Status</div>
+                                <div class="text-green-400 font-bold"><i class="fas fa-circle text-[10px] mr-1 animate-pulse"></i> Active</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="bg-slate-700/50 p-4 rounded-2xl border border-slate-600">
+                                <div class="text-slate-400 text-xs mb-1" data-key="metric_water">Water Flow</div>
+                                <div class="text-2xl font-bold text-blue-400">125 <span class="text-sm text-slate-500">L/m</span></div>
+                                <div class="w-full bg-slate-600 h-1 mt-2 rounded-full overflow-hidden">
+                                    <div class="bg-blue-500 h-full w-[70%]"></div>
+                                </div>
+                            </div>
+                            <div class="bg-slate-700/50 p-4 rounded-2xl border border-slate-600">
+                                <div class="text-slate-400 text-xs mb-1" data-key="metric_soil">Soil Moisture</div>
+                                <div class="text-2xl font-bold text-green-400">42 <span class="text-sm text-slate-500">%</span></div>
+                                <div class="w-full bg-slate-600 h-1 mt-2 rounded-full overflow-hidden">
+                                    <div class="bg-green-500 h-full w-[42%]"></div>
+                                </div>
+                            </div>
+                            <div class="bg-slate-700/50 p-4 rounded-2xl border border-slate-600">
+                                <div class="text-slate-400 text-xs mb-1" data-key="metric_temp">Temp</div>
+                                <div class="text-2xl font-bold text-orange-400">31 <span class="text-sm text-slate-500">°C</span></div>
+                                <div class="w-full bg-slate-600 h-1 mt-2 rounded-full overflow-hidden">
+                                    <div class="bg-orange-500 h-full w-[60%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-indigo-900 to-slate-800 p-6 rounded-2xl border border-indigo-500/30 shadow-lg relative overflow-hidden">
+                            <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-indigo-500 rounded-full blur-3xl opacity-20"></div>
+                            
+                            <div class="flex items-start gap-4 relative z-10">
+                                <div class="p-3 bg-indigo-500/20 rounded-lg text-indigo-300">
+                                    <i class="fas fa-robot text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-lg mb-1" data-key="ai_title">Agreology AI Decision</h3>
+                                    <p class="text-indigo-200 text-sm mb-4" data-key="ai_msg">
+                                        بناءً على انخفاض الرطوبة (42%) ودرجة الحرارة الحالية، يوصي النظام ببدء دورة ري.
+                                    </p>
+                                    
+                                    <div class="flex gap-3">
+                                        <button class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-bold transition shadow-lg shadow-indigo-900/50" data-key="btn_approve">
+                                            <i class="fas fa-check mr-2"></i> Approve
+                                        </button>
+                                        <button class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm transition" data-key="btn_ignore">
+                                            Ignore
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-900">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i class="fas fa-leaf text-green-600"></i>
+                <span class="text-xl font-bold text-white">Agreology</span>
+            </div>
+            <p class="text-sm mb-2">Empowering Agriculture with Technology.</p>
+            <p class="text-xs opacity-60">&copy; 2025 Agreology. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Translation Data
+        const translations = {
+            ar: {
+                hero_badge: "حلول Agreology لعام 2025",
+                hero_title: "مستقبل الري الذكي <br> <span class='text-green-400'>بأمان وموثوقية</span>",
+                hero_desc: "نظام متكامل يربط المحطات بكلمات مرور مشفرة (OTP)، مدعوم بحساسات IoT وتحليل Machine Learning لاتخاذ القرارات المثالية.",
+                cta_btn: "ابدأ التجربة الحية",
+                features_title: "كيف يعمل نظام Agreology؟",
+                feat_1_title: "الأمان والمصادقة",
+                feat_1_desc: "نظام حماية مزدوج. لكل محطة كلمة سر، ولا يتم التشغيل إلا بـ OTP متغير يُرسل للمسؤول فقط.",
+                feat_2_title: "حساسات ومضخات",
+                feat_2_desc: "قراءة لحظية من الحساسات (رطوبة، حرارة) وإرسالها للوحة التحكم للتحكم المباشر بالمضخات.",
+                feat_3_title: "الذكاء الاصطناعي",
+                feat_3_desc: "موديل (Machine Learning) يحلل البيانات ليتنبأ بالاحتياجات المائية ويقدم توصيات ذكية.",
+                feat_4_title: "لوحة التحكم",
+                feat_4_desc: "واجهة ويب تفاعلية تعرض البيانات، التوصيات، وتسمح بالتحكم عن بعد برابط آمن.",
+                demo_title: "محاكاة النظام الحية",
+                demo_subtitle: "جرب طبقة الأمان ولوحة البيانات التفاعلية",
+                login_title: "الوصول للمحطة",
+                label_station: "اختر المحطة",
+                label_pass: "كلمة المرور",
+                label_otp: "أدخل رمز OTP",
+                btn_request: "طلب كود الدخول (OTP)",
+                btn_verify: "تأكيد",
+                msg_simulation: "كود المحاكاة:",
+                msg_locked: "النظام مغلق",
+                msg_locked_sub: "يرجى المصادقة لعرض البيانات الحية",
+                dash_header: "لوحة المراقبة الحية",
+                dash_sub: "المحطة أ - قطاع الدلتا",
+                metric_water: "تدفق المياه",
+                metric_soil: "رطوبة التربة",
+                metric_temp: "حرارة المضخة",
+                ai_title: "قرار الذكاء الاصطناعي",
+                ai_msg: "بناءً على انخفاض الرطوبة (42%) ودرجة الحرارة الحالية، يوصي النظام ببدء دورة ري.",
+                btn_approve: "موافقة وتشغيل",
+                btn_ignore: "تجاهل"
+            },
+            en: {
+                hero_badge: "Agreology 2025 Solutions",
+                hero_title: "Future of Smart Irrigation <br> <span class='text-green-400'>Secure & Reliable</span>",
+                hero_desc: "An integrated system connecting stations with encrypted passwords (OTP), powered by IoT sensors and Machine Learning analysis for optimal decisions.",
+                cta_btn: "Start Live Demo",
+                features_title: "How Agreology Works?",
+                feat_1_title: "Security & Auth",
+                feat_1_desc: "Dual protection system. Each station has a password, accessible only via dynamic OTP sent to the admin.",
+                feat_2_title: "Sensors & Pumps",
+                feat_2_desc: "Real-time reading from sensors (Moisture, Temp) sending data to dashboard for direct pump control.",
+                feat_3_title: "Artificial Intelligence",
+                feat_3_desc: "Machine Learning model analyzes data to predict water needs and provide smart recommendations.",
+                feat_4_title: "Central Dashboard",
+                feat_4_desc: "Interactive web interface displaying data, AI insights, and allowing remote control via secure link.",
+                demo_title: "Live System Simulation",
+                demo_subtitle: "Experience the security layer and interactive dashboard",
+                login_title: "Station Access",
+                label_station: "Select Station",
+                label_pass: "Password",
+                label_otp: "Enter OTP Code",
+                btn_request: "Request Access OTP",
+                btn_verify: "Confirm",
+                msg_simulation: "Simulation Code:",
+                msg_locked: "System Locked",
+                msg_locked_sub: "Authentication required to view live data",
+                dash_header: "Live Monitor Dashboard",
+                dash_sub: "Station A - Delta Sector",
+                metric_water: "Water Flow",
+                metric_soil: "Soil Moisture",
+                metric_temp: "Pump Temp",
+                ai_title: "Agreology AI Decision",
+                ai_msg: "Based on low moisture (42%) and current temperature, the system recommends starting an irrigation cycle.",
+                btn_approve: "Approve & Run",
+                btn_ignore: "Ignore"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            const body = document.body;
+            const btnText = document.getElementById('langBtnText');
+            
+            if (currentLang === 'ar') {
+                currentLang = 'en';
+                body.dir = 'ltr';
+                body.lang = 'en';
+                body.classList.add('lang-en');
+                btnText.innerText = 'العربية';
+            } else {
+                currentLang = 'ar';
+                body.dir = 'rtl';
+                body.lang = 'ar';
+                body.classList.remove('lang-en');
+                btnText.innerText = 'English';
+            }
+            updateContent();
+        }
+
+        function updateContent() {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+        }
+
+        // OTP Simulation Logic
+        function generateOTP() {
+            const btn = document.getElementById('otpBtn');
+            const area = document.getElementById('otpArea');
+            const codeDisplay = document.getElementById('demoCode');
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connecting...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.style.display = 'none';
+                area.classList.remove('hidden');
+                const code = Math.floor(1000 + Math.random() * 9000);
+                codeDisplay.innerText = code;
+            }, 1500);
+        }
+
+        function verifyOTP() {
+            const input = document.getElementById('otpInput').value;
+            const code = document.getElementById('demoCode').innerText;
+            const lock = document.getElementById('lockScreen');
+            const content = document.getElementById('dashContent');
+
+            if (input === code) {
+                lock.style.opacity = '0';
+                setTimeout(() => {
+                    lock.style.display = 'none';
+                    content.style.opacity = '1';
+                }, 800);
+            } else {
+                alert(currentLang === 'ar' ? 'الكود غير صحيح' : 'Invalid Code');
+            }
+        }
+    </script>
+</body>
+</html>
